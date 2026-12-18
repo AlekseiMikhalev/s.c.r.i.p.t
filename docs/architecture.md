@@ -38,11 +38,19 @@ features/<name>/
   ui/           components + co-located .module.css
 ```
 
-Shared pieces: route URLs in `shared/lib/paths.ts` (features link to each other without importing each other), UI primitives in `shared/ui/` (Button/ButtonLink, Badge, Backdrop, Tabs), formatting in `shared/lib/format.ts`. The app shell (header, navigation, account menu) lives in `app/layouts/`.
+Shared pieces: route URLs in `shared/lib/paths.ts` (features link to each other without importing each other), UI primitives in `shared/ui/` (Button/ButtonLink, Badge, Backdrop, Tabs, TextField, FeatureList, BrandLink), formatting in `shared/lib/format.ts`, redirect checks in `shared/lib/safeRedirect.ts`, and microphone/audio playback in `shared/media/`. The app shell (header, navigation, account menu) lives in `app/layouts/`.
 
 The approved designs stay available at `/mockups/*` in dev and mock builds for side-by-side comparison. Screens not rebuilt yet are served by the viewer at their product path.
 
 The mock backend (`src/mocks/`) mirrors the future FastAPI service: JSON fixtures, an in-memory db and one handler module per backend domain. UI copy lives in `src/locales/<locale>/<namespace>.json`.
+
+Route guards (`app/guards.ts`): `redirectIfSignedIn` on Welcome and Sign in, `requireSession` on onboarding, and `requireOnboarded` on the app itself, so new accounts always pass through setup (or skip it explicitly).
+
+## Deliberate differences from the mockups
+
+- **Welcome:** no Home/Explore/Progress navigation for guests (every target needs an account), and no scroll chevron (there is nothing below the fold yet). "Watch 2-minute demo" appears only when the API provides a video URL.
+- **Onboarding:** step 2 is labelled "Voice assessment" in both mockups' stepper positions. A third step, Preferences (interests, daily minutes), has no mockup and reuses the step layout. The voice assessment can be answered by typing, so it works without a microphone.
+- **Imagery:** Welcome, Sign in and onboarding reuse the Home hero photo until dedicated art exists; Alba's portrait is cropped from the voice-assessment mockup.
 
 ## State
 

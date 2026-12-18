@@ -6,9 +6,9 @@ import { Link, Outlet, useLocation, useNavigation } from 'react-router';
 import { notificationSummaryQueryOptions } from '@/features/activity';
 import { sessionQueryOptions } from '@/features/auth';
 import { paths } from '@/shared/lib/paths';
+import { BrandLink } from '@/shared/ui/BrandLink';
 import { AccountMenu } from './AccountMenu';
 import styles from './AppShell.module.css';
-import { Logo } from './Logo';
 
 interface NavItem {
   to: string;
@@ -55,13 +55,7 @@ export function AppShell() {
         {t('shell.skipToContent')}
       </a>
       <header className={styles.header}>
-        <Link to={paths.home()} className={styles.brand} aria-label={t('brand.home')}>
-          <Logo className={styles.logo} />
-          <span className={styles.brandText} aria-hidden="true">
-            <strong>{t('brand.name')}</strong>
-            <span>{t('brand.product')}</span>
-          </span>
-        </Link>
+        <BrandLink to={paths.home()} className={styles.brand} compact />
 
         <nav className={styles.nav} aria-label={t('shell.primaryNav')}>
           <ul className={styles.navList}>

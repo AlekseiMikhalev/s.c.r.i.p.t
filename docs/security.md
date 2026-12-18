@@ -10,11 +10,12 @@ The backend enforces authentication, authorisation, entitlements and rate limits
 | No raw HTML (`dangerouslySetInnerHTML`); highlighted subtitles and rich text are rendered from structured tokens | ESLint `no-restricted-syntax`                                                  |
 | Every API response is validated with zod before use                                                              | `apiRequest` signature                                                         |
 | No tokens or secrets in the browser: sessions are `HttpOnly` cookies; `VITE_*` variables are public              | Review; env schema in `shared/config/env.ts`                                   |
-| Redirect targets from URLs (`?next=`) must be same-origin relative paths                                         | `safeRedirect` helper (with the Sign in screen) + tests                        |
+| Redirect targets from URLs (`?next=`) must be same-origin relative paths                                         | `shared/lib/safeRedirect.ts` + tests; sign-in and route guards use it          |
 | Route params and search params are parsed with zod, not trusted                                                  | Review                                                                         |
 | The mock backend never ships in production                                                                       | `npm run check:no-mocks` in CI                                                 |
-| External redirects (billing) only to allow-listed origins                                                        | Helper + tests (with the Subscription screen)                                  |
-| Microphone access only after a user action; tracks stopped on unmount; recording is always visible               | `useMicrophone` tests (with the Conversation screen)                           |
+| External redirects (OAuth, billing) only to allow-listed origins                                                 | `isAllowedExternalUrl`; OAuth start refuses other origins (tested)             |
+| Microphone access only after a user action; tracks stopped on unmount; recording is always visible               | `shared/media/useMicrophone.ts` + tests                                        |
+| Sign-in errors never reveal whether an account exists; password reset always "succeeds"                          | `formErrorCode` + auth tests                                                   |
 | No personal data in logs or error reports                                                                        | `ApiContractError` reports the shape mismatch only; error reporting must scrub |
 
 ## HTTP headers for the hosting layer

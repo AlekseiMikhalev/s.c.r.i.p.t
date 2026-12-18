@@ -29,7 +29,9 @@ describe('app routes', () => {
     db.session.user = null;
     renderApp('/');
 
-    expect(await screen.findByRole('main', { name: /^Welcome/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /through immersive stories/ }),
+    ).toBeInTheDocument();
   });
 
   it('shows the error page when the session cannot be loaded', async () => {

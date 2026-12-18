@@ -2,6 +2,7 @@
  * Every in-app URL, built in one place so features can link to each other without importing each
  * other. Screens that are still mockups point at their mockup-viewer path until they are built.
  */
+export type OnboardingStep = 'profile' | 'voice' | 'preferences';
 export type EpisodeStep = 'character' | 'briefing' | 'watch' | 'practice' | 'decide' | 'recap';
 
 const id = (value: string) => encodeURIComponent(value);
@@ -9,6 +10,7 @@ const id = (value: string) => encodeURIComponent(value);
 export const paths = {
   welcome: () => '/',
   signIn: () => '/signin',
+  onboarding: (step: OnboardingStep) => `/onboarding/${step}`,
   home: () => '/home',
   explore: () => '/explore',
   show: (showId: string) => `/shows/${id(showId)}`,

@@ -34,27 +34,7 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   justify-self: start;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.logo {
-  width: 44px;
-  height: 44px;
-}
-
-.brandText {
-  display: grid;
-  line-height: 1.15;
-}
-
-.brandText strong {
-  font-size: 1.3rem;
-  letter-spacing: 0.02em;
 }
 
 .nav {
@@ -146,10 +126,6 @@
 }
 
 @media (width <= 1180px) {
-  .brandText {
-    display: none;
-  }
-
   .navLink {
     padding: 10px 16px;
     font-size: 1rem;
