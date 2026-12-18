@@ -4,6 +4,14 @@ import { z } from 'zod';
 import { landingSchema, sessionUserSchema } from '@/features/auth/api/schemas';
 import { homeFeedSchema, showDetailSchema, showListSchema } from '@/features/catalog/api/schemas';
 import {
+  castSchema,
+  decisionSchema,
+  episodeDetailSchema,
+  practiceSchema,
+  recapSchema,
+  scriptSchema,
+} from '@/features/episode/api/schemas';
+import {
   learningProfileSchema,
   onboardingOptionsSchema,
   voiceAssessmentSchema,
@@ -24,6 +32,12 @@ const endpoints: [`/${string}`, z.ZodType][] = [
   ['/shows', showListSchema],
   ['/shows/la-nueva-vida', showDetailSchema],
   ['/shows/de-viaje', showDetailSchema],
+  ['/shows/la-nueva-vida/characters', castSchema],
+  ['/shows/la-nueva-vida/episodes/s1e2', episodeDetailSchema],
+  ['/shows/la-nueva-vida/episodes/s1e2/script', scriptSchema],
+  ['/shows/la-nueva-vida/episodes/s1e2/practice', practiceSchema],
+  ['/shows/la-nueva-vida/episodes/s1e2/decision', decisionSchema],
+  ['/shows/la-nueva-vida/episodes/s1e2/recap', recapSchema],
   ['/notifications/summary', z.object({ unreadCount: z.number() })],
 ];
 

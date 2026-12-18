@@ -1,5 +1,6 @@
 import authSeed from './data/auth.json';
 import catalogSeed from './data/catalog.json';
+import episodeSeed from './data/episodes.json';
 import onboardingSeed from './data/onboarding.json';
 import sessionSeed from './data/session.json';
 
@@ -55,6 +56,21 @@ function seed() {
       learningList: new Set(catalogSeed.learningList),
     },
     activity: { unreadCount: 2 },
+    episodes: {
+      characters: episodeSeed.characters,
+      /** The one fully scripted episode; the mock serves it for every episode (see handlers). */
+      content: episodeSeed.episode,
+      /** showId → chosen character. */
+      characterByShow: new Map<string, string>([['la-nueva-vida', 'alba']]),
+      /** `<showId>/<episodeId>` → finished journey steps. */
+      completedSteps: new Map<string, Set<string>>(),
+      /** `<showId>/<episodeId>` → turnId → verdict. */
+      answers: new Map<string, Map<string, 'great' | 'almost' | 'retry'>>(),
+      /** `<showId>/<episodeId>` → chosen decision option. */
+      decisions: new Map<string, string>(),
+    },
+    /** Saved vocabulary term ids. */
+    vocabulary: new Set<string>(['amigo']),
     onboarding: {
       options: onboardingSeed.options,
       voiceAssessment: onboardingSeed.voiceAssessment,
