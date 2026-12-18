@@ -50,16 +50,18 @@ Route guards (`app/guards.ts`): `redirectIfSignedIn` on Welcome and Sign in, `re
 
 - **Welcome:** no Home/Explore/Progress navigation for guests (every target needs an account), and no scroll chevron (there is nothing below the fold yet). "Watch 2-minute demo" appears only when the API provides a video URL.
 - **Onboarding:** step 2 is labelled "Voice assessment" in both mockups' stepper positions. A third step, Preferences (interests, daily minutes), has no mockup and reuses the step layout. The voice assessment can be answered by typing, so it works without a microphone.
+- **Episode journey:** Watch, Practice, Decide and Recap are full-screen routes outside the app shell, linked by a journey stepper (Watch · Practice · Choose · Recap) that the mockups show only on some screens. The player adds "Skip to practice" and a finished overlay; Learning support (mockup 12) is a panel inside Practice, not a separate screen.
+- **Mock episode:** the mock backend serves one scripted episode (La Nueva Vida S1E2) for every episode id, with the chosen character substituted into the text. Without a `videoUrl` the player runs a simulated clock over the poster, so subtitles, seeking and word lookup work before real video exists.
 - **Imagery:** Welcome, Sign in and onboarding reuse the Home hero photo until dedicated art exists; Alba's portrait is cropped from the voice-assessment mockup.
 
 ## State
 
-| Kind                                      | Where                                                                      |
-| ----------------------------------------- | -------------------------------------------------------------------------- |
-| Server data                               | TanStack Query, primed by route loaders. Never copied into component state |
-| Shareable UI state (filters, tabs, steps) | URL                                                                        |
-| Local UI state                            | `useState` / `useReducer`                                                  |
-| Multi-step flows (episode)                | Feature reducer + server checkpoints                                       |
+| Kind                                      | Where                                                                        |
+| ----------------------------------------- | ---------------------------------------------------------------------------- |
+| Server data                               | TanStack Query, primed by route loaders. Never copied into component state   |
+| Shareable UI state (filters, tabs, steps) | URL                                                                          |
+| Local UI state                            | `useState` / `useReducer`                                                    |
+| Multi-step flows (episode)                | One route per step; completed steps and playback position live on the server |
 
 No global client store.
 

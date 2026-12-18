@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import enAuth from '@/locales/en/auth.json';
 import enCatalog from '@/locales/en/catalog.json';
 import enCommon from '@/locales/en/common.json';
+import enEpisode from '@/locales/en/episode.json';
 import enMockupViewer from '@/locales/en/mockupViewer.json';
 import enOnboarding from '@/locales/en/onboarding.json';
 import { DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from './locales';
@@ -17,6 +18,7 @@ export const sourceResources = {
   common: enCommon,
   auth: enAuth,
   catalog: enCatalog,
+  episode: enEpisode,
   mockupViewer: enMockupViewer,
   onboarding: enOnboarding,
 } as const;

@@ -1,7 +1,8 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { createBrowserRouter, Navigate, type RouteObject, useParams } from 'react-router';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { authRoutes } from '@/features/auth';
 import { catalogRoutes } from '@/features/catalog';
+import { episodeRoutes } from '@/features/episode';
 import { MOCKUPS_BASE, MockupViewer, screenManifest } from '@/features/mockup-viewer';
 import { onboardingRoutes } from '@/features/onboarding';
 import { paths } from '@/shared/lib/paths';
@@ -19,23 +20,14 @@ const BUILT_SCREENS: ReadonlySet<string> = new Set([
   '/home',
   '/explore',
   '/show',
+  '/character',
+  '/briefing',
+  '/player',
+  '/conversation',
+  '/assist',
+  '/decision',
+  '/recap',
 ]);
-
-/** Mockup each episode step stands in for until the episode feature is built. */
-const EPISODE_STEP_MOCKUPS: Readonly<Record<string, string>> = {
-  character: '/character',
-  briefing: '/briefing',
-  watch: '/player',
-  practice: '/conversation',
-  decide: '/decision',
-  recap: '/recap',
-};
-
-function EpisodeStepMockup() {
-  const { step = '' } = useParams();
-  const screen = EPISODE_STEP_MOCKUPS[step];
-  return screen ? <MockupViewer screenPath={screen} /> : <Navigate to={paths.home()} replace />;
-}
 
 /** Screens not built yet, at their mockup paths. All of them are for signed-in learners. */
 const placeholders: RouteObject[] = screenManifest
@@ -49,6 +41,7 @@ const mockupRoutes: RouteObject[] =
     : [];
 
 export function createRoutes(client: QueryClient): RouteObject[] {
+  const episode = episodeRoutes(client);
   return [
     {
       errorElement: <RouteError />,
@@ -60,12 +53,9 @@ export function createRoutes(client: QueryClient): RouteObject[] {
         {
           loader: requireOnboarded(client),
           children: [
-            { element: <AppShell />, children: catalogRoutes(client) },
+            { element: <AppShell />, children: [...catalogRoutes(client), ...episode.inShell] },
+            ...episode.immersive,
             ...placeholders,
-            {
-              path: '/shows/:showId/episodes/:episodeId/:step',
-              element: <EpisodeStepMockup />,
-            },
           ],
         },
         { path: '*', element: <Navigate to={paths.home()} replace /> },
