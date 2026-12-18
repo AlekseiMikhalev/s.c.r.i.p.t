@@ -12,16 +12,17 @@ import {
   PlayCircle,
   Target,
 } from 'lucide-react';
-import { type CSSProperties, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { paths } from '@/shared/lib/paths';
 import { Backdrop } from '@/shared/ui/Backdrop';
 import { ButtonLink } from '@/shared/ui/Button';
+import { Meter } from '@/shared/ui/Meter';
+import { ProgressRing } from '@/shared/ui/ProgressRing';
 import { episodeQueryOptions, recapQueryOptions, useCompleteStep } from '../api/queries';
 import { EpisodeHeader } from './EpisodeHeader';
 import { JourneyNav } from './JourneyNav';
-import { Meter } from './Meter';
 import styles from './RecapPage.module.css';
 
 const TAKEAWAY_ICONS = [<MessageCircle key="0" />, <Mic key="1" />, <GitFork key="2" />];
@@ -174,13 +175,7 @@ export function RecapPage() {
               {t('recap.progress')}
             </h2>
             <div className={styles.mastery}>
-              <span
-                className={styles.ring}
-                style={{ '--value': recap.mastery } as CSSProperties}
-                aria-hidden="true"
-              >
-                {recap.mastery}%
-              </span>
+              <ProgressRing value={recap.mastery}>{recap.mastery}%</ProgressRing>
               <div>
                 <h3 className={styles.cardTitle}>
                   {t('recap.mastery')}

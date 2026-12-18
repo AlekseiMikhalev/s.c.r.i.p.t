@@ -16,7 +16,9 @@ export const paths = {
   show: (showId: string) => `/shows/${id(showId)}`,
   episode: (showId: string, episodeId: string, step: EpisodeStep) =>
     `/shows/${id(showId)}/episodes/${id(episodeId)}/${step}`,
-  vocabulary: () => '/vocabulary',
+  /** The vocabulary screen, optionally opened on one word. */
+  vocabulary: (termId?: string) =>
+    termId === undefined ? '/vocabulary' : `/vocabulary?term=${id(termId)}`,
   progress: () => '/progress',
   profile: () => '/profile',
   subscription: () => '/plan',

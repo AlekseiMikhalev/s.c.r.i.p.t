@@ -11,6 +11,7 @@ import {
   recapSchema,
   scriptSchema,
 } from '@/features/episode/api/schemas';
+import { progressSchema, vocabularySchema } from '@/features/learning/api/schemas';
 import {
   learningProfileSchema,
   onboardingOptionsSchema,
@@ -38,6 +39,8 @@ const endpoints: [`/${string}`, z.ZodType][] = [
   ['/shows/la-nueva-vida/episodes/s1e2/practice', practiceSchema],
   ['/shows/la-nueva-vida/episodes/s1e2/decision', decisionSchema],
   ['/shows/la-nueva-vida/episodes/s1e2/recap', recapSchema],
+  ['/me/vocabulary', vocabularySchema],
+  ['/me/progress', progressSchema],
   ['/notifications/summary', z.object({ unreadCount: z.number() })],
 ];
 

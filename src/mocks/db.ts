@@ -1,6 +1,7 @@
 import authSeed from './data/auth.json';
 import catalogSeed from './data/catalog.json';
 import episodeSeed from './data/episodes.json';
+import learningSeed from './data/learning.json';
 import onboardingSeed from './data/onboarding.json';
 import sessionSeed from './data/session.json';
 
@@ -15,6 +16,13 @@ interface MockAccount {
   password: string;
   userId: string;
   user: MockUser;
+}
+
+interface ReviewSchedule {
+  /** The current spacing between reviews. */
+  intervalDays: number;
+  /** 0 = due today. */
+  dueInDays: number;
 }
 
 interface LearningProfile {
@@ -71,6 +79,18 @@ function seed() {
     },
     /** Saved vocabulary term ids. */
     vocabulary: new Set<string>(['amigo']),
+    learning: {
+      /** Words from episode 1, on top of the scripted episode's terms. */
+      extraWords: learningSeed.extraWords,
+      images: learningSeed.images as Record<string, string>,
+      reviewedToday: learningSeed.reviewedToday,
+      schedule: new Map<string, ReviewSchedule>(Object.entries(learningSeed.schedule)),
+      /** Today's review order; answering "again" sends a word to the back. */
+      queue: Object.entries(learningSeed.schedule)
+        .filter(([, schedule]) => schedule.dueInDays === 0)
+        .map(([id]) => id),
+      progress: learningSeed.progress,
+    },
     onboarding: {
       options: onboardingSeed.options,
       voiceAssessment: onboardingSeed.voiceAssessment,

@@ -26,6 +26,8 @@
   --color-text-soft: rgb(255 250 242 / 84%);
   --color-text-muted: rgb(255 250 242 / 66%);
   --color-on-accent: #2b2316;
+  /* Insets and hovers on accent (cream) surfaces */
+  --color-on-accent-subtle: rgb(43 35 22 / 7%);
 
   /* Brand accents */
   --color-accent: #f8e7c9;

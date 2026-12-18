@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { authRoutes } from '@/features/auth';
 import { catalogRoutes } from '@/features/catalog';
 import { episodeRoutes } from '@/features/episode';
+import { learningRoutes } from '@/features/learning';
 import { MOCKUPS_BASE, MockupViewer, screenManifest } from '@/features/mockup-viewer';
 import { onboardingRoutes } from '@/features/onboarding';
 import { paths } from '@/shared/lib/paths';
@@ -27,6 +28,8 @@ const BUILT_SCREENS: ReadonlySet<string> = new Set([
   '/assist',
   '/decision',
   '/recap',
+  '/vocabulary',
+  '/progress',
 ]);
 
 /** Screens not built yet, at their mockup paths. All of them are for signed-in learners. */
@@ -53,7 +56,10 @@ export function createRoutes(client: QueryClient): RouteObject[] {
         {
           loader: requireOnboarded(client),
           children: [
-            { element: <AppShell />, children: [...catalogRoutes(client), ...episode.inShell] },
+            {
+              element: <AppShell />,
+              children: [...catalogRoutes(client), ...episode.inShell, ...learningRoutes(client)],
+            },
             ...episode.immersive,
             ...placeholders,
           ],
