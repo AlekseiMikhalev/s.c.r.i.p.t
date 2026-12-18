@@ -1,0 +1,149 @@
+/* Approved screen-mockup viewer: keeps each generated screen pixel-faithful. */
+.viewer {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 58px;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(178 157 117 / 12%), transparent 56%),
+    var(--color-viewer-bg);
+}
+
+.canvas {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  padding: 12px 16px 0;
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 22%);
+}
+
+.controls {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 6px 12px 10px;
+  color: rgb(255 255 255 / 90%);
+}
+
+.arrow,
+.picker {
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 7.5%);
+  color: inherit;
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+.arrow {
+  display: grid;
+  width: 38px;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  background: rgb(255 255 255 / 17%);
+  transform: translateY(-1px);
+}
+
+.arrow:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.arrow:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.picker {
+  position: relative;
+  display: flex;
+  min-width: 190px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 13px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.counter {
+  color: var(--color-gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.picker select {
+  max-width: 190px;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.picker option {
+  background: #292b24;
+  color: #fff;
+}
+
+.arrow:focus-visible,
+.picker:focus-within {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (width <= 600px) {
+  .viewer {
+    grid-template-rows: minmax(0, 1fr) 54px;
+  }
+
+  .canvas {
+    padding: 8px 0 0;
+  }
+
+  .controls {
+    padding-bottom: 8px;
+  }
+
+  .picker {
+    min-width: 0;
+    flex: 0 1 200px;
+  }
+
+  .picker select {
+    max-width: 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
