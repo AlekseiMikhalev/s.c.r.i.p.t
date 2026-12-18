@@ -1,6 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { catalogKeys } from '@/features/catalog';
+import { learningKeys } from '@/features/learning';
 import { apiRequest } from '@/shared/api/http';
 import {
   castSchema,
@@ -23,8 +24,6 @@ const episodePath = (showId: string, episodeId: string) =>
 export const episodeKeys = {
   /** Everything cached for one show's episodes. */
   show: (showId: string) => ['shows', showId] as const,
-  /** The learner's saved words (owned by the vocabulary screen). */
-  vocabulary: ['me', 'vocabulary'] as const,
   cast: (showId: string) => ['shows', showId, 'cast'] as const,
   episode: (showId: string, episodeId: string) => ['shows', showId, 'episodes', episodeId] as const,
   part: (showId: string, episodeId: string, part: string) =>
@@ -135,7 +134,7 @@ export function useToggleSavedTerm(showId: string, episodeId: string) {
     onError: (_error, _variables, context) => {
       if (context?.previous) queryClient.setQueryData(key, context.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: episodeKeys.vocabulary }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: learningKeys.vocabulary }),
   });
 }
 
@@ -177,6 +176,7 @@ export function useChooseOption(showId: string, episodeId: string) {
         queryKey: recapQueryOptions(showId, episodeId).queryKey,
       });
       await queryClient.invalidateQueries({ queryKey: catalogKeys.all });
+      await queryClient.invalidateQueries({ queryKey: learningKeys.progress });
     },
   });
 }

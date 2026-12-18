@@ -90,10 +90,7 @@ export function WordCard({ term, lang, saved, onToggleSaved, onClose }: WordCard
           </button>
         </li>
         <li>
-          <Link
-            className={styles.action}
-            to={`${paths.vocabulary()}?term=${encodeURIComponent(term.id)}`}
-          >
+          <Link className={styles.action} to={paths.vocabulary(term.id)}>
             <Layers aria-hidden="true" />
             <span>{t('word.more')}</span>
             <ChevronRight className={styles.chevron} aria-hidden="true" />
