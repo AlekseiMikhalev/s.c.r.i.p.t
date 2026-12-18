@@ -10,4 +10,10 @@ export const sessionHandlers = [
     }
     return HttpResponse.json(db.session.user);
   }),
+
+  http.post(api('/auth/sign-out'), async () => {
+    await delay();
+    db.session.user = null;
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];

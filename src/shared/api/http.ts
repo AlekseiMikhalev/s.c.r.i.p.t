@@ -1,3 +1,4 @@
+import i18next from 'i18next';
 import { z } from 'zod';
 import { env } from '@/shared/config/env';
 import { ApiContractError, ApiError, codeFromStatus } from './errors';
@@ -76,6 +77,8 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const method = options.method ?? 'GET';
   const headers = new Headers({ Accept: 'application/json' });
+  // Learning content is localised by the backend (summaries, descriptions in the UI language).
+  if (i18next.resolvedLanguage) headers.set('Accept-Language', i18next.resolvedLanguage);
   if (options.body !== undefined) headers.set('Content-Type', 'application/json');
   if (method !== 'GET') {
     // Double-submit CSRF token; the session cookie itself is HttpOnly and never readable here.

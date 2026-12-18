@@ -1,3 +1,4 @@
+import catalogSeed from './data/catalog.json';
 import sessionSeed from './data/session.json';
 
 /**
@@ -8,6 +9,16 @@ import sessionSeed from './data/session.json';
 function seed() {
   return {
     session: { user: structuredClone(sessionSeed.user) as typeof sessionSeed.user | null },
+    catalog: {
+      shows: catalogSeed.shows,
+      learner: catalogSeed.learner,
+      recommended: catalogSeed.recommended,
+      continueWatching: catalogSeed.continueWatching as typeof catalogSeed.continueWatching | null,
+      /** `<showId>/<episodeId>` → progress 0..1. */
+      progress: new Map(Object.entries(catalogSeed.progress)),
+      learningList: new Set(catalogSeed.learningList),
+    },
+    activity: { unreadCount: 2 },
   };
 }
 

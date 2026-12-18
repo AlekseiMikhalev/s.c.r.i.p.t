@@ -38,6 +38,10 @@ features/<name>/
   ui/           components + co-located .module.css
 ```
 
+Shared pieces: route URLs in `shared/lib/paths.ts` (features link to each other without importing each other), UI primitives in `shared/ui/` (Button/ButtonLink, Badge, Backdrop, Tabs), formatting in `shared/lib/format.ts`. The app shell (header, navigation, account menu) lives in `app/layouts/`.
+
+The approved designs stay available at `/mockups/*` in dev and mock builds for side-by-side comparison. Screens not rebuilt yet are served by the viewer at their product path.
+
 The mock backend (`src/mocks/`) mirrors the future FastAPI service: JSON fixtures, an in-memory db and one handler module per backend domain. UI copy lives in `src/locales/<locale>/<namespace>.json`.
 
 ## State
@@ -69,7 +73,6 @@ No global client store.
 
 These need an ADR before the work that depends on them:
 
-- **Fonts:** the design uses DM Sans and Playfair Display, which are not yet loaded. Self-host them (privacy, performance) or use a CDN.
 - **Media:** video streaming format and player library for the cinematic player; audio capture and streaming for voice conversation.
 - **Payment provider:** Stripe is the working assumption ([0007](adr/0007-stripe-hosted-billing.md)); a merchant of record is still an option.
 - **Hosting & environments:** where previews and production deploy, and who sets the headers in [security.md](security.md).

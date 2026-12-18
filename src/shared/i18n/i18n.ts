@@ -1,5 +1,6 @@
 import i18next, { type BackendModule, type ResourceKey } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import enCatalog from '@/locales/en/catalog.json';
 import enCommon from '@/locales/en/common.json';
 import enMockupViewer from '@/locales/en/mockupViewer.json';
 import { DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from './locales';
@@ -10,7 +11,11 @@ import { DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from './locales';
  * A new namespace is a JSON file per locale in `src/locales/<locale>/` plus an entry here.
  */
 export const defaultNS = 'common';
-export const sourceResources = { common: enCommon, mockupViewer: enMockupViewer } as const;
+export const sourceResources = {
+  common: enCommon,
+  catalog: enCatalog,
+  mockupViewer: enMockupViewer,
+} as const;
 const namespaces = Object.keys(sourceResources);
 
 const catalogs = import.meta.glob<ResourceKey>('/src/locales/*/*.json', { import: 'default' });
