@@ -1,0 +1,21 @@
+name: Feature / screen work
+description: New behaviour, or rebuilding an approved screen as production UI
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learner problem or goal
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Approved screen(s), if any
+      placeholder: 'e.g. 10 · Cinematic player (/player)'
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

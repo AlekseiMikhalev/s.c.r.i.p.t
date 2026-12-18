@@ -42,3 +42,6 @@ test-results/
 tmp/
 temp/
 *.tmp
+
+# Claude Code (personal overrides)
+.claude/settings.local.json

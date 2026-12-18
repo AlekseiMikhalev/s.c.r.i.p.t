@@ -1,0 +1,26 @@
+# Git hooks. Installed automatically by `npm install` (see the "prepare" script).
+# Skip in an emergency with LEFTHOOK=0 git commit ..., then fix it in the next commit.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: '*.{ts,tsx,js,mjs,json,css,md,yml,yaml,html}'
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: '*.{ts,tsx,js}'
+      run: npx eslint --fix --max-warnings=0 {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: node scripts/check-commit-msg.js {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: npm run typecheck
+    - name: unit-tests
+      run: npm test

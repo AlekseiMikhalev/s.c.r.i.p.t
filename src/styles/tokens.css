@@ -1,0 +1,34 @@
+/*
+ * Design tokens extracted from the approved S.C.R.I.P.T. visual language.
+ * Components consume tokens through var(--…) and never hard-code brand colours.
+ * Fonts are referenced but not yet self-hosted (see docs/architecture.md, "Open decisions").
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #090b12;
+  --color-surface: #151925;
+  --color-surface-2: #1b2030;
+  --color-viewer-bg: #22251d;
+  --color-line: rgb(255 255 255 / 9%);
+
+  /* Text */
+  --color-text: #f2f1f7;
+  --color-text-muted: #9295a6;
+
+  /* Brand accents */
+  --color-violet: #7770e8;
+  --color-violet-2: #a29cff;
+  --color-gold: #d8b88c;
+  --color-gold-soft: #f0dfc0;
+  --color-green: #76c6a0;
+  --color-focus-ring: #e8d6b7;
+
+  /* Typography */
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  /* Shape */
+  --radius-sm: 11px;
+  --radius-md: 22px;
+  --radius-pill: 999px;
+}
