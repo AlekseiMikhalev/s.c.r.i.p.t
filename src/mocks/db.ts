@@ -1,5 +1,29 @@
+import authSeed from './data/auth.json';
 import catalogSeed from './data/catalog.json';
+import onboardingSeed from './data/onboarding.json';
 import sessionSeed from './data/session.json';
+
+export interface MockUser {
+  id: string;
+  displayName: string;
+  avatarUrl: string | null;
+  onboardingCompleted: boolean;
+}
+interface MockAccount {
+  email: string;
+  password: string;
+  userId: string;
+  user: MockUser;
+}
+
+interface LearningProfile {
+  targetLanguage: string;
+  level: string | null;
+  levelSource: 'self' | 'assessment' | null;
+  goal: string | null;
+  interests: string[];
+  dailyMinutes: number | null;
+}
 
 /**
  * In-memory state of the mock backend, seeded from the JSON fixtures in `./data`.
@@ -7,8 +31,20 @@ import sessionSeed from './data/session.json';
  * The fixtures' shapes are checked against the app's zod schemas by contract tests.
  */
 function seed() {
+  /** Demo credentials (mock only; a real backend stores password hashes). */
+  const accounts: MockAccount[] = authSeed.accounts.map((account) => ({
+    ...account,
+    user: structuredClone(sessionSeed.user),
+  }));
+  const user: MockUser | null = accounts[0]?.user ?? null;
   return {
-    session: { user: structuredClone(sessionSeed.user) as typeof sessionSeed.user | null },
+    session: {
+      /** The signed-in account's user (the demo learner starts signed in). */
+      user,
+      accounts,
+      failedSignIns: 0,
+    },
+    landing: { ...authSeed.landing, demoVideoUrl: authSeed.landing.demoVideoUrl as string | null },
     catalog: {
       shows: catalogSeed.shows,
       learner: catalogSeed.learner,
@@ -19,6 +55,14 @@ function seed() {
       learningList: new Set(catalogSeed.learningList),
     },
     activity: { unreadCount: 2 },
+    onboarding: {
+      options: onboardingSeed.options,
+      voiceAssessment: onboardingSeed.voiceAssessment,
+      profile: structuredClone(onboardingSeed.profile) as LearningProfile,
+      newProfile: (): LearningProfile => structuredClone(onboardingSeed.newProfile),
+      /** Answers to the current voice assessment: promptId → answer length (scoring stand-in). */
+      answers: new Map<string, number>(),
+    },
   };
 }
 

@@ -1,33 +1,26 @@
-import { Clapperboard, Layers, Mic, ChartNoAxesColumn } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ChartNoAxesColumn, Clapperboard, Layers, Mic } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import styles from './Highlights.module.css';
+import { FeatureList } from '@/shared/ui/FeatureList';
 
 const ITEMS = [
-  { key: 'stories', icon: <Clapperboard /> },
-  { key: 'speak', icon: <Mic /> },
-  { key: 'context', icon: <Layers /> },
-  { key: 'progress', icon: <ChartNoAxesColumn /> },
-] as const satisfies readonly { key: string; icon: ReactNode }[];
+  { id: 'stories', icon: <Clapperboard /> },
+  { id: 'speak', icon: <Mic /> },
+  { id: 'context', icon: <Layers /> },
+  { id: 'progress', icon: <ChartNoAxesColumn /> },
+] as const;
 
 /** The four product promises under the Home hero. */
 export function Highlights() {
   const { t } = useTranslation('catalog');
   return (
-    <section aria-label={t('home.highlights')}>
-      <ul className={styles.list}>
-        {ITEMS.map(({ key, icon }) => (
-          <li key={key} className={styles.item}>
-            <span className={styles.icon} aria-hidden="true">
-              {icon}
-            </span>
-            <span>
-              <strong className={styles.title}>{t(`home.highlight.${key}.title`)}</strong>
-              <span className={styles.body}>{t(`home.highlight.${key}.body`)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <FeatureList
+      label={t('home.highlights')}
+      items={ITEMS.map(({ id, icon }) => ({
+        id,
+        icon,
+        title: t(`home.highlight.${id}.title`),
+        body: t(`home.highlight.${id}.body`),
+      }))}
+    />
   );
 }

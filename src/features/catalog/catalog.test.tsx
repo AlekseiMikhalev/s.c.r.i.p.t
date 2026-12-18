@@ -189,14 +189,24 @@ describe('Show details', () => {
     await user.click(screen.getByRole('tab', { name: 'Episodes' }));
     await user.keyboard('{ArrowRight}');
 
+    // The selected tab lives in the URL, so it updates after the navigation commits.
     expect(screen.getByRole('tab', { name: 'About the series' })).toHaveFocus();
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Alba has just moved/);
+    await waitFor(() => {
+      expect(screen.getByRole('tabpanel')).toHaveTextContent(/Alba has just moved/);
+    });
     expect(router.state.location.search).toBe('?tab=about');
 
     await user.keyboard('{End}');
-    expect(screen.getByRole('tabpanel')).toHaveTextContent('Talking about what you like');
+    await waitFor(() => {
+      expect(screen.getByRole('tabpanel')).toHaveTextContent('Talking about what you like');
+    });
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByRole('tab', { name: 'Episodes' })).toHaveAttribute('aria-selected', 'true');
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: 'Episodes' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    });
   });
 
   it('adds and removes the series from My Learning', async () => {
