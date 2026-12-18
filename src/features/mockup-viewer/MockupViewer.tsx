@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LocaleSwitcher } from '@/shared/i18n/LocaleSwitcher';
-import { formatScreenNumber, screenManifest } from './screenManifest';
+import { formatScreenNumber, MOCKUPS_BASE, mockupUrl, screenManifest } from './screenManifest';
 import styles from './MockupViewer.module.css';
 
 const total = screenManifest.length;
@@ -15,15 +15,24 @@ function isEditableTarget(target: EventTarget | null): boolean {
   );
 }
 
-/** Shows one approved mockup at full fidelity, with previous/next navigation across all screens. */
-export function MockupViewer() {
+interface MockupViewerProps {
+  /** Show this screen instead of the one matching the URL (stand-in for an unbuilt route). */
+  screenPath?: string;
+}
+
+/**
+ * Shows one approved mockup at full fidelity, with previous/next navigation across all screens.
+ * Navigation always stays inside `/mockups/*`, where every design can be compared with the app.
+ */
+export function MockupViewer({ screenPath }: MockupViewerProps) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { t } = useTranslation('mockupViewer');
+  const currentPath = screenPath ?? (pathname.slice(MOCKUPS_BASE.length) || '/');
 
   const currentIndex = Math.max(
     0,
-    screenManifest.findIndex((screen) => screen.path === pathname),
+    screenManifest.findIndex((screen) => screen.path === currentPath),
   );
   const current = screenManifest[currentIndex] ?? screenManifest[0];
   const hasPrevious = currentIndex > 0;
@@ -42,7 +51,7 @@ export function MockupViewer() {
       const target = screenManifest[targetIndex];
       if (!target) return;
       requestedIndex.current = targetIndex;
-      void navigate(target.path);
+      void navigate(mockupUrl(target.path));
     },
     [navigate],
   );
@@ -91,7 +100,7 @@ export function MockupViewer() {
           <select
             aria-label={t('choose')}
             value={current.path}
-            onChange={(event) => void navigate(event.target.value)}
+            onChange={(event) => void navigate(mockupUrl(event.target.value))}
           >
             {screenManifest.map((screen) => (
               <option key={screen.path} value={screen.path}>

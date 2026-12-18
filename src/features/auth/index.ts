@@ -1,1 +1,2 @@
-export { sessionQueryOptions } from './api/queries';
+export { sessionQueryOptions, useSignOut } from './api/queries';
+export type { SessionUser } from './api/schemas';
