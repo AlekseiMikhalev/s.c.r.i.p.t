@@ -25,7 +25,7 @@ app/  ──▶  features/*  ──▶  shared/*  ──▶  styles/tokens
 
 Dependencies only point right. Features don't import each other's internals, only their `index.ts`. Cross-feature composition happens in `app/` (routes, layouts, providers).
 
-Planned features, created as screens are built: `onboarding`, `catalog` (home/explore/show), `episode` (briefing/player/conversation/assist/decision/recap), `vocabulary`, `progress`, `account` (profile/plan), `activity`, and the temporary `mockup-viewer`.
+Features: `auth` (welcome/sign-in), `onboarding`, `catalog` (home/explore/show), `episode` (character/briefing/player/practice/decision/recap), `learning` (vocabulary/progress), `account` (profile/subscription), `activity` (notifications), and `mockup-viewer` (the design reference at `/mockups/*`, dev and mock builds only).
 
 ## Feature module anatomy
 
@@ -53,6 +53,7 @@ Route guards (`app/guards.ts`): `redirectIfSignedIn` on Welcome and Sign in, `re
 - **Episode journey:** Watch, Practice, Decide and Recap are full-screen routes outside the app shell, linked by a journey stepper (Watch · Practice · Choose · Recap) that the mockups show only on some screens. The player adds "Skip to practice" and a finished overlay; Learning support (mockup 12) is a panel inside Practice, not a separate screen.
 - **Mock episode:** the mock backend serves one scripted episode (La Nueva Vida S1E2) for every episode id, with the chosen character substituted into the text. Without a `videoUrl` the player runs a simulated clock over the poster, so subtitles, seeking and word lookup work before real video exists.
 - **Vocabulary and Progress:** rendered inside the app shell, without the mockups' "My Spanish" sub-navigation: the shell already links My Learning and Progress, and Overview and Grammar have no designs yet. "My word lists" is "Saved words" (words saved from the player's word card). The flashcard asks first and reveals the meaning on "Show answer" before the ratings appear (the mockup shows the revealed state). The spaced-repetition schedule is owned by the backend; the mock uses whole days and a simplified interval rule.
+- **Account screens:** Profile, Subscription and Activity share a section nav (Profile · Subscription · Activity) inside the app shell; the mockups' Settings and Help tabs have no designs. Profile's Devices, Privacy, Learning style, Downloads and About rows are replaced by what exists today: the account email, links to Subscription and Activity, and Sign out. "My goals" and "My plan" reopen the onboarding steps. Subscription leaves "View invoices" and "Redeem a code" to Stripe: the Customer Portal shows invoices, and promotion codes are entered at Checkout. Usage bars appear only when the plan has limits.
 - **Imagery:** Welcome, Sign in and onboarding reuse the Home hero photo until dedicated art exists; Alba's portrait is cropped from the voice-assessment mockup.
 
 ## State

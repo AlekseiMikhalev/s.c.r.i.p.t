@@ -30,7 +30,7 @@ describe('AppShell', () => {
   });
 
   it('labels the bell plainly when everything is read', async () => {
-    db.activity.unreadCount = 0;
+    db.activity.read = new Set(db.activity.notifications.map((item) => item.id));
     await renderShell();
     expect(await screen.findByRole('link', { name: 'Notifications' })).toBeInTheDocument();
   });

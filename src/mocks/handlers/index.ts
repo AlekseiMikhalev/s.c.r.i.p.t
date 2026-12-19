@@ -1,3 +1,4 @@
+import { accountHandlers } from './account';
 import { activityHandlers } from './activity';
 import { catalogHandlers } from './catalog';
 import { episodeHandlers } from './episode';
@@ -13,4 +14,5 @@ export const handlers = [
   ...episodeHandlers,
   ...learningHandlers,
   ...activityHandlers,
+  ...accountHandlers,
 ];

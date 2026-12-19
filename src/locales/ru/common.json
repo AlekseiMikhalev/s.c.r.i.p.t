@@ -37,7 +37,11 @@
     "accountMenu": "Меню аккаунта {{name}}",
     "profile": "Профиль и настройки",
     "subscription": "Подписка",
-    "signOut": "Выйти"
+    "signOut": "Выйти",
+    "accountNav": "Аккаунт",
+    "navProfile": "Профиль",
+    "navSubscription": "Подписка",
+    "navActivity": "Активность"
   },
   "units": {
     "episodes_one": "{{count}} эпизод",

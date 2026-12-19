@@ -15,20 +15,15 @@ function isEditableTarget(target: EventTarget | null): boolean {
   );
 }
 
-interface MockupViewerProps {
-  /** Show this screen instead of the one matching the URL (stand-in for an unbuilt route). */
-  screenPath?: string;
-}
-
 /**
  * Shows one approved mockup at full fidelity, with previous/next navigation across all screens.
  * Navigation always stays inside `/mockups/*`, where every design can be compared with the app.
  */
-export function MockupViewer({ screenPath }: MockupViewerProps) {
+export function MockupViewer() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { t } = useTranslation('mockupViewer');
-  const currentPath = screenPath ?? (pathname.slice(MOCKUPS_BASE.length) || '/');
+  const currentPath = pathname.slice(MOCKUPS_BASE.length) || '/';
 
   const currentIndex = Math.max(
     0,

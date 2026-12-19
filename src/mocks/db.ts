@@ -1,3 +1,5 @@
+import accountSeed from './data/account.json';
+import activitySeed from './data/activity.json';
 import authSeed from './data/auth.json';
 import catalogSeed from './data/catalog.json';
 import episodeSeed from './data/episodes.json';
@@ -16,6 +18,16 @@ interface MockAccount {
   password: string;
   userId: string;
   user: MockUser;
+}
+
+export interface AccountSettings {
+  preferences: {
+    subtitles: 'both' | 'original' | 'off';
+    playbackRate: number;
+    speakingPractice: boolean;
+    offlineMode: boolean;
+  };
+  reminder: { enabled: boolean; time: string };
 }
 
 interface ReviewSchedule {
@@ -63,7 +75,18 @@ function seed() {
       progress: new Map(Object.entries(catalogSeed.progress)),
       learningList: new Set(catalogSeed.learningList),
     },
-    activity: { unreadCount: 2 },
+    activity: {
+      /** Ids of read notifications; the rest are unread. */
+      read: new Set(activitySeed.notifications.filter((item) => item.read).map((item) => item.id)),
+      notifications: activitySeed.notifications,
+      recent: activitySeed.recent,
+      week: activitySeed.week,
+    },
+    account: {
+      settings: structuredClone(accountSeed.settings) as AccountSettings,
+      plans: accountSeed.plans,
+      subscription: { ...accountSeed.subscription },
+    },
     episodes: {
       characters: episodeSeed.characters,
       /** The one fully scripted episode; the mock serves it for every episode (see handlers). */

@@ -35,7 +35,11 @@
     "accountMenu": "Account menu for {{name}}",
     "profile": "Profile & settings",
     "subscription": "Subscription",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "accountNav": "Account",
+    "navProfile": "Profile",
+    "navSubscription": "Subscription",
+    "navActivity": "Activity"
   },
   "units": {
     "episodes_one": "{{count}} episode",

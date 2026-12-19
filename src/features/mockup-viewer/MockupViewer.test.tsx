@@ -89,16 +89,6 @@ describe('MockupViewer', () => {
     expect(screen.getByRole('main', { name: /^Welcome, screen 1/ })).toBeInTheDocument();
   });
 
-  it('stands in for unbuilt screens at their product path', async () => {
-    const { user, router } = await renderViewer('/profile');
-    expect(screen.getByRole('main', { name: /^Profile & settings/ })).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Next screen' }));
-    await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/mockups/plan');
-    });
-  });
-
   it('switches the interface language', async () => {
     const { user } = await renderViewer('/mockups/home');
 

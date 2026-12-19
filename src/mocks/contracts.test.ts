@@ -1,6 +1,8 @@
 import i18next from 'i18next';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { plansSchema, settingsSchema, subscriptionSchema } from '@/features/account/api/schemas';
+import { activitySchema, notificationsSchema } from '@/features/activity/api/schemas';
 import { landingSchema, sessionUserSchema } from '@/features/auth/api/schemas';
 import { homeFeedSchema, showDetailSchema, showListSchema } from '@/features/catalog/api/schemas';
 import {
@@ -41,6 +43,11 @@ const endpoints: [`/${string}`, z.ZodType][] = [
   ['/shows/la-nueva-vida/episodes/s1e2/recap', recapSchema],
   ['/me/vocabulary', vocabularySchema],
   ['/me/progress', progressSchema],
+  ['/me/settings', settingsSchema],
+  ['/billing/plans', plansSchema],
+  ['/billing/subscription', subscriptionSchema],
+  ['/notifications', notificationsSchema],
+  ['/me/activity', activitySchema],
   ['/notifications/summary', z.object({ unreadCount: z.number() })],
 ];
 
