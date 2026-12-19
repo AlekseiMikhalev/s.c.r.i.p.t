@@ -1,41 +1,19 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { accountRoutes } from '@/features/account';
+import { activityRoutes } from '@/features/activity';
 import { authRoutes } from '@/features/auth';
 import { catalogRoutes } from '@/features/catalog';
 import { episodeRoutes } from '@/features/episode';
 import { learningRoutes } from '@/features/learning';
-import { MOCKUPS_BASE, MockupViewer, screenManifest } from '@/features/mockup-viewer';
+import { MOCKUPS_BASE, MockupViewer } from '@/features/mockup-viewer';
 import { onboardingRoutes } from '@/features/onboarding';
 import { paths } from '@/shared/lib/paths';
 import { redirectIfSignedIn, requireOnboarded, requireSession } from './guards';
+import { AccountLayout } from './layouts/AccountLayout';
 import { AppShell } from './layouts/AppShell';
 import { RouteError } from './RouteError';
 import { RouteFallback } from './RouteFallback';
-
-/** Mockup screens already rebuilt as real routes; the rest are still served by the viewer. */
-const BUILT_SCREENS: ReadonlySet<string> = new Set([
-  '/',
-  '/signin',
-  '/onboarding',
-  '/voice',
-  '/home',
-  '/explore',
-  '/show',
-  '/character',
-  '/briefing',
-  '/player',
-  '/conversation',
-  '/assist',
-  '/decision',
-  '/recap',
-  '/vocabulary',
-  '/progress',
-]);
-
-/** Screens not built yet, at their mockup paths. All of them are for signed-in learners. */
-const placeholders: RouteObject[] = screenManifest
-  .filter((screen) => !BUILT_SCREENS.has(screen.path))
-  .map((screen) => ({ path: screen.path, element: <MockupViewer screenPath={screen.path} /> }));
 
 /** The design reference: every approved mockup, in dev and mock builds only. */
 const mockupRoutes: RouteObject[] =
@@ -58,10 +36,17 @@ export function createRoutes(client: QueryClient): RouteObject[] {
           children: [
             {
               element: <AppShell />,
-              children: [...catalogRoutes(client), ...episode.inShell, ...learningRoutes(client)],
+              children: [
+                ...catalogRoutes(client),
+                ...episode.inShell,
+                ...learningRoutes(client),
+                {
+                  element: <AccountLayout />,
+                  children: [...accountRoutes(client), ...activityRoutes(client)],
+                },
+              ],
             },
             ...episode.immersive,
-            ...placeholders,
           ],
         },
         { path: '*', element: <Navigate to={paths.home()} replace /> },

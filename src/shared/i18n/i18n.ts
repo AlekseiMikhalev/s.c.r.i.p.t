@@ -1,5 +1,7 @@
 import i18next, { type BackendModule, type ResourceKey } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import enAccount from '@/locales/en/account.json';
+import enActivity from '@/locales/en/activity.json';
 import enAuth from '@/locales/en/auth.json';
 import enCatalog from '@/locales/en/catalog.json';
 import enCommon from '@/locales/en/common.json';
@@ -17,6 +19,8 @@ import { DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from './locales';
 export const defaultNS = 'common';
 export const sourceResources = {
   common: enCommon,
+  account: enAccount,
+  activity: enActivity,
   auth: enAuth,
   catalog: enCatalog,
   episode: enEpisode,
